@@ -13,19 +13,17 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
-package net.jcm.vsch.spacemods.cosmic.events;
+package net.jcm.vsch.spacemods.cosmic_old.events;
 
 import net.jcm.vsch.VSCHMod;
-import net.jcm.vsch.spacemods.cosmic.wapi.LevelData;
+import net.jcm.vsch.spacemods.cosmic_old.wapi.LevelData;
 
 import net.minecraft.server.level.ServerLevel;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import org.joml.Math;
 import org.joml.Vector3d;
 import org.valkyrienskies.core.api.util.AerodynamicUtils;
-import org.valkyrienskies.core.api.world.LevelYRange;
 import org.valkyrienskies.mod.common.VSGameUtilsKt;
 
 /**

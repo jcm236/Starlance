@@ -15,7 +15,7 @@
  **/
 package net.jcm.vsch.accessor;
 
-import net.jcm.vsch.spacemods.cosmic.wapi.LevelData;
+import net.jcm.vsch.spacemods.cosmic_old.wapi.LevelData;
 
 public interface ILevelAccessor {
 	LevelData starlance$getLevelData();

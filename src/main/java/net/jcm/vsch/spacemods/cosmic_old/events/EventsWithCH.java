@@ -13,7 +13,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
-package net.jcm.vsch.spacemods.cosmic.events;
+package net.jcm.vsch.spacemods.cosmic_old.events;
 
 import net.jcm.vsch.config.VSCHServerConfig;
 import net.jcm.vsch.util.EmptyChunkAccess;

@@ -15,7 +15,7 @@
  **/
 package net.jcm.vsch.util;
 
-import net.jcm.vsch.spacemods.cosmic.wapi.LevelData;
+import net.jcm.vsch.spacemods.cosmic_old.wapi.LevelData;
 import net.jcm.vsch.config.VSCHServerConfig;
 
 import net.minecraft.core.BlockPos;

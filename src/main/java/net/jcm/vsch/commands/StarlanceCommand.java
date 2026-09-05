@@ -17,7 +17,7 @@ package net.jcm.vsch.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.logging.LogUtils;
-import net.jcm.vsch.spacemods.cosmic.events.Gravity;
+import net.jcm.vsch.spacemods.cosmic_old.events.Gravity;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;

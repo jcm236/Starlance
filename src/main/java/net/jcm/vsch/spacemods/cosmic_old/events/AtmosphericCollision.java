@@ -13,15 +13,15 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
-package net.jcm.vsch.spacemods.cosmic.events;
+package net.jcm.vsch.spacemods.cosmic_old.events;
 
 import net.jcm.vsch.VSCHMod;
 import net.jcm.vsch.api.event.PreTravelEvent;
 import net.jcm.vsch.ship.ShipLandingAttachment;
 import net.jcm.vsch.util.TeleportationHandler;
 import net.jcm.vsch.util.VSCHUtils;
-import net.jcm.vsch.spacemods.cosmic.wapi.LevelData;
-import net.jcm.vsch.spacemods.cosmic.wapi.PlanetData;
+import net.jcm.vsch.spacemods.cosmic_old.wapi.LevelData;
+import net.jcm.vsch.spacemods.cosmic_old.wapi.PlanetData;
 
 import net.minecraft.core.SectionPos;
 import net.minecraft.resources.ResourceKey;
