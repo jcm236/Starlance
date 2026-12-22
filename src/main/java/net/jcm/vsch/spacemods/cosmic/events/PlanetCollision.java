@@ -18,6 +18,7 @@ package net.jcm.vsch.spacemods.cosmic.events;
 import net.distant.cosmos.api.universe.Cosmos;
 import net.distant.cosmos.api.universe.data.StarScape;
 import net.distant.cosmos.api.universe.data.object.Planet;
+import net.distant.cosmos.core.universe.PlanetEntry;
 import net.jcm.vsch.VSCHMod;
 import net.jcm.vsch.api.event.PreTravelEvent;
 import net.jcm.vsch.config.ShipLandingMode;
@@ -162,9 +163,7 @@ public class PlanetCollision {
 	}
 
     private static @Nullable ClosestPlanetData getNearestPlanet(StarScape system, Vec3 position) {
-        List<Planet> objects = new ArrayList<>(system.planets());
-        objects.sort(Comparator.comparingDouble(ox -> (position.distanceToSqr(ox.model.position.x, ox.model.position.y, ox.model.position.z))));
-        Planet planet = objects.stream().findFirst().orElse(null);
+        Planet planet = PlanetEntry.find(system, position.toVector3f(), true);
         if (planet == null) return null;
         return new ClosestPlanetData(planet, planet.model.position.distanceSquared(position.toVector3f()));
     }
