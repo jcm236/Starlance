@@ -7,6 +7,7 @@
   "mixins": [
     "ad_astra.MixinModUtils",
     "ad_astra.MixinPlanetsMenu",
+    "cosmos.MixinSpaceSuitMovement",
     "cosmos_old.MixinCollisionDetectorProcedure",
     "cosmos_old.MixinEgraphicProcedure",
     "cosmos_old.MixinGravityRefreshProcedure",
