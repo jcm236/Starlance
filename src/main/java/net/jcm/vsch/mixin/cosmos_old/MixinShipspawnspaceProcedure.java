@@ -13,9 +13,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
-package net.jcm.vsch.mixin.cosmos;
+package net.jcm.vsch.mixin.cosmos_old;
 
-import com.google.gson.JsonObject;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.lointain.cosmos.procedures.ShipspawnspaceProcedure;
@@ -23,8 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.eventbus.api.Event;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(ShipspawnspaceProcedure.class)
 public class MixinShipspawnspaceProcedure {

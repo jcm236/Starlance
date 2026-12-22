@@ -72,7 +72,9 @@ public class PlanetCollision {
 	private static final DecimalFormat DISTANCE_FORMAT = new DecimalFormat("0.0");
 
 	public static void planetCollisionTick(final ServerLevel level) {
-		final LevelData levelData = LevelData.get(level);
+        if (!VSCHServerConfig.ENABLE_OLD_COSMIC_TELEPORT.get()) return;
+
+        final LevelData levelData = LevelData.get(level);
 		if (!levelData.hasPlanets()) {
 			return;
 		}

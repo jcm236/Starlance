@@ -17,6 +17,7 @@ package net.jcm.vsch.spacemods.cosmic_old.events;
 
 import net.jcm.vsch.VSCHMod;
 import net.jcm.vsch.api.event.PreTravelEvent;
+import net.jcm.vsch.config.VSCHServerConfig;
 import net.jcm.vsch.ship.ShipLandingAttachment;
 import net.jcm.vsch.util.TeleportationHandler;
 import net.jcm.vsch.util.VSCHUtils;
@@ -49,6 +50,7 @@ public class AtmosphericCollision {
 	 * @param level
 	 */
 	public static void atmosphericCollisionTick(final ServerLevel level) {
+        if (!VSCHServerConfig.ENABLE_OLD_COSMIC_TELEPORT.get()) return;
 		final LevelData levelData = LevelData.get(level);
 
 		final ResourceKey<Level> targetDimension = levelData.getUpperDimension();

@@ -38,12 +38,6 @@ public class VSCHServerConfig {
 	public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
 	public static final ForgeConfigSpec SPEC;
 
-	/* Landing */
-
-	public static final ForgeConfigSpec.EnumValue<ShipLandingMode> SHIP_LANDING_MODE;
-	public static final ForgeConfigSpec.IntValue SHIP_LANDING_ACCURACY;
-	public static final ForgeConfigSpec.IntValue SHIP_FIRST_LANDING_SPAWN_RANGE;
-
 	/* Thrusters */
 
 	public static final ForgeConfigSpec.BooleanValue THRUSTER_TOGGLE;
@@ -86,9 +80,6 @@ public class VSCHServerConfig {
 	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> ASSEMBLE_BLACKLIST;
 	private static Set<ResourceLocation> ASSEMBLE_BLACKLIST_SET = null;
 
-	/* Optimize */
-
-	public static final ForgeConfigSpec.BooleanValue ENABLE_EMPTY_SPACE_CHUNK;
 
 	/* Misc */
 
@@ -102,9 +93,23 @@ public class VSCHServerConfig {
 	public static final ForgeConfigSpec.ConfigValue<Number> GRAVITY_DISTANCE;
 	public static final ForgeConfigSpec.ConfigValue<Number> GRAVITY_MAX_FORCE;
 
-	public static final ForgeConfigSpec.BooleanValue ENABLE_PLACE_SHIP_PLATFORM;
+    /* Compat */
+    // Ad Astra
+    public static final ForgeConfigSpec.BooleanValue ENABLE_AD_ASTRA_TELEPORT;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_AD_ASTRA_AIR_OVERRIDE;
 
-	public static final ForgeConfigSpec.BooleanValue DISABLE_TELEPORT;
+    // Old Cosmic
+    public static final ForgeConfigSpec.BooleanValue ENABLE_OLD_COSMIC_TELEPORT;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_OLD_COSMIC_AIR_OVERRIDE;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_EMPTY_SPACE_CHUNK;
+    public static final ForgeConfigSpec.EnumValue<ShipLandingMode> SHIP_LANDING_MODE;
+    public static final ForgeConfigSpec.IntValue SHIP_LANDING_ACCURACY;
+    public static final ForgeConfigSpec.IntValue SHIP_FIRST_LANDING_SPAWN_RANGE;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_PLACE_SHIP_PLATFORM;
+
+    // New Cosmic
+    public static final ForgeConfigSpec.BooleanValue ENABLE_COSMIC_TELEPORT;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_COSMIC_AIR_OVERRIDE;
 
 	private static final List<String> DEFAULT_ASSEMBLE_BLACKLIST = List.of(
 		"minecraft:barrier",
@@ -113,14 +118,6 @@ public class VSCHServerConfig {
 	);
 
 	static {
-		BUILDER.push("Landing");
-
-		SHIP_LANDING_MODE = BUILDER.comment("Defines how the ship will land at planets.\nPLAYER_MENU: Always use the player menu for landing location. Ships cannot land without a player nearby.\nHISTORY: The saved launch position will be used. If no launch has been saved, the origin will be used.\nAUTO_HISTORY: Use PLAYER_MENU mode if a player is nearby, and use HISTORY mode otherwise.").defineEnum("ship_landing_mode", ShipLandingMode.HISTORY);
-		SHIP_LANDING_ACCURACY = BUILDER.comment("Define how accurate the ships landing position is, distance in chunks.").defineInRange("ship_landing_accuracy", 0, 0, 128);
-		SHIP_FIRST_LANDING_SPAWN_RANGE = BUILDER.comment("Define how far from the origin the ship will be teleported, in chunks.\nOnly have effect when a ship never been to the planet and is trying to use HISTORY mode.").defineInRange("ship_first_landing_spawn_range", 128, 0, 32768);
-
-		BUILDER.pop();
-
 		BUILDER.push("Thrusters");
 
 		THRUSTER_TOGGLE = BUILDER.comment("Thruster Mode Toggling").define("thruster_mode_toggle", true);
@@ -170,11 +167,29 @@ public class VSCHServerConfig {
 
 		BUILDER.pop();
 
-		BUILDER.push("Optimize");
+        BUILDER.push("Compat");
 
-		ENABLE_EMPTY_SPACE_CHUNK = BUILDER.comment("Do not load or save space chunks.\nThis option will significantly reduce memory allocation and disk usage\nwhen travelling at high speed.\nHowever then you can only build blocks on ships.\nIt is highly recommended to turn on Misc.enable_place_ship_platform at same time.").define("enable_empty_space_chunk", false);
+        BUILDER.push("AdAstra");
+        ENABLE_AD_ASTRA_TELEPORT = BUILDER.comment("Teleport VS ships in accordance with ad astra planets").define("enable_ad_astra_teleport", true);
+        ENABLE_AD_ASTRA_AIR_OVERRIDE = BUILDER.comment("Override dimensions from ad astra to have air density and gravity specified by ad astra instead of VS datapack files").define("enable_ad_astra_air_override", true);
+        BUILDER.pop();
 
-		BUILDER.pop();
+        BUILDER.push("OldCosmic");
+        ENABLE_OLD_COSMIC_TELEPORT = BUILDER.comment("Teleport VS ships in accordance with old cosmic horizons (0.0.7.2/3) planets").define("enable_old_cosmic_teleport", true);
+        ENABLE_OLD_COSMIC_AIR_OVERRIDE = BUILDER.comment("Override dimensions from old cosmic horizons (0.0.7.2/3) to have air density and gravity specified by cosmic datapacks instead of VS datapack files").define("enable_old_cosmic_air_override", true);
+        SHIP_LANDING_MODE = BUILDER.comment("Defines how the ship will land at planets.\nPLAYER_MENU: Always use the player menu for landing location. Ships cannot land without a player nearby.\nHISTORY: The saved launch position will be used. If no launch has been saved, the origin will be used.\nAUTO_HISTORY: Use PLAYER_MENU mode if a player is nearby, and use HISTORY mode otherwise.").defineEnum("ship_landing_mode", ShipLandingMode.HISTORY);
+        SHIP_LANDING_ACCURACY = BUILDER.comment("Define how accurate the ships landing position is, distance in chunks.").defineInRange("ship_landing_accuracy", 0, 0, 128);
+        SHIP_FIRST_LANDING_SPAWN_RANGE = BUILDER.comment("Define how far from the origin the ship will be teleported, in chunks.\nOnly have effect when a ship never been to the planet and is trying to use HISTORY mode.").defineInRange("ship_first_landing_spawn_range", 128, 0, 32768);
+        ENABLE_EMPTY_SPACE_CHUNK = BUILDER.comment("Do not load or save space chunks.\nThis option will significantly reduce memory allocation and disk usage\nwhen travelling at high speed.\nHowever then you can only build blocks on ships.\nIt is highly recommended to turn on Misc.enable_place_ship_platform at same time.").define("enable_empty_space_chunk", false);
+        ENABLE_PLACE_SHIP_PLATFORM = BUILDER.comment("After enabled, the block placed by key N will be spawned as a ship.").define("enable_place_ship_platform", false);
+        BUILDER.pop();
+
+        BUILDER.push("Cosmic");
+        ENABLE_COSMIC_TELEPORT = BUILDER.comment("Teleport VS ships in accordance with cosmic horizons planets").define("enable_cosmic_teleport", true);
+        ENABLE_COSMIC_AIR_OVERRIDE = BUILDER.comment("Override dimensions from cosmic horizons to have air density and gravity specified by cosmic horizons instead of VS datapack files").define("enable_cosmic_air_override", true);
+        BUILDER.pop();
+
+        BUILDER.pop();
 
 		BUILDER.push("Misc");
 
@@ -185,9 +200,6 @@ public class VSCHServerConfig {
 
 		GRAVITY_DISTANCE = BUILDER.comment("Distance (in blocks) at which gravity generator will pull you in").define("gravity_gen_distance", 6);
 		GRAVITY_MAX_FORCE = BUILDER.comment("Max acceleration gravity generator will apply at close distances to move the player downwards.").define("gravity_gen_max_force", 0.08);
-
-		ENABLE_PLACE_SHIP_PLATFORM = BUILDER.comment("After enabled, the block placed by key N will be spawned as a ship.").define("enable_place_ship_platform", false);
-		DISABLE_TELEPORT = BUILDER.comment("Disable all teleport functionality for Cosmic Horizons or Ad Astra. Useful for modpack makers that want, for example, Ad Astra + Starlance without ships being able to go to space.").define("disable_teleport", false);
 
 		BUILDER.pop();
 

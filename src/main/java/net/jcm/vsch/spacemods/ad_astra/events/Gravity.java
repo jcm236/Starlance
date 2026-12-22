@@ -18,6 +18,7 @@ package net.jcm.vsch.spacemods.ad_astra.events;
 import earth.terrarium.adastra.common.systems.GravityApiImpl;
 import earth.terrarium.adastra.common.systems.OxygenApiImpl;
 import net.jcm.vsch.VSCHMod;
+import net.jcm.vsch.config.VSCHServerConfig;
 import net.minecraft.server.level.ServerLevel;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -36,7 +37,9 @@ public class Gravity {
 	 * @param level The loading {@link ServerLevel ServerLevel}.
 	 */
 	public static void updateFor(final ServerLevel level) {
-		final float grav = GravityApiImpl.API.getGravity(level);
+        if (!VSCHServerConfig.ENABLE_AD_ASTRA_AIR_OVERRIDE.get()) return;
+
+        final float grav = GravityApiImpl.API.getGravity(level);
 		final double gravity = -10 * grav;
 
 		// Note: client dimension can also be updated. However, currently nothing is used.

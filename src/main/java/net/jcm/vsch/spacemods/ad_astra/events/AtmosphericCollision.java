@@ -19,6 +19,7 @@ import earth.terrarium.adastra.common.config.AdAstraConfig;
 import earth.terrarium.adastra.common.menus.PlanetsMenu;
 import earth.terrarium.adastra.common.menus.base.PlanetsMenuProvider;
 import earth.terrarium.botarium.common.menu.MenuHooks;
+import net.jcm.vsch.config.VSCHServerConfig;
 import net.jcm.vsch.network.VSCHNetwork;
 import net.jcm.vsch.ship.ShipLandingAttachment;
 import net.jcm.vsch.ship.ShipTierAttachment;
@@ -41,7 +42,9 @@ import java.util.List;
 
 public final class AtmosphericCollision {
 	public static void atmosphericCollisionTick(final ServerLevel level) {
-		final List<LoadedServerShip> ships = VSCHUtils.getLoadedShipsInLevel(level);
+        if (!VSCHServerConfig.ENABLE_AD_ASTRA_TELEPORT.get()) return;
+
+        final List<LoadedServerShip> ships = VSCHUtils.getLoadedShipsInLevel(level);
 		if (ships.isEmpty()) {
 			return;
 		}

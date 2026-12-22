@@ -16,6 +16,7 @@
 package net.jcm.vsch.spacemods.cosmic_old.events;
 
 import net.jcm.vsch.VSCHMod;
+import net.jcm.vsch.config.VSCHServerConfig;
 import net.jcm.vsch.spacemods.cosmic_old.wapi.LevelData;
 
 import net.minecraft.server.level.ServerLevel;
@@ -38,7 +39,9 @@ public class Gravity {
 	 * @param level The loading {@link ServerLevel ServerLevel}.
 	 */
 	public static void updateFor(final ServerLevel level) {
-		final String dimId = level.dimension().location().toString();
+        if (!VSCHServerConfig.ENABLE_OLD_COSMIC_AIR_OVERRIDE.get()) return;
+
+        final String dimId = level.dimension().location().toString();
 		final LevelData data = LevelData.get(level);
 		final double gravity = -10 * data.getGravity();
 		try {

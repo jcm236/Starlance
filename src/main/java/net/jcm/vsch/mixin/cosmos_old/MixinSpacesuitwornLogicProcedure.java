@@ -13,7 +13,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  **/
-package net.jcm.vsch.mixin.cosmos;
+package net.jcm.vsch.mixin.cosmos_old;
 
 import net.jcm.vsch.VSCHMod;
 import net.jcm.vsch.items.custom.MagnetBootItem;

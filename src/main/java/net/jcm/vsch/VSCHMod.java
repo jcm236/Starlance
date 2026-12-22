@@ -27,6 +27,7 @@ import net.jcm.vsch.config.VSCHCommonConfig;
 import net.jcm.vsch.config.VSCHServerConfig;
 import net.jcm.vsch.ship.ShipTierAttachment;
 import net.jcm.vsch.spacemods.ad_astra.events.EventsWithAD;
+import net.jcm.vsch.spacemods.cosmic.events.EventsWithNewCH;
 import net.jcm.vsch.spacemods.cosmic_old.events.EventsWithCH;
 import net.jcm.vsch.entity.VSCHEntities;
 import net.jcm.vsch.items.VSCHItems;
@@ -34,7 +35,6 @@ import net.jcm.vsch.network.VSCHNetwork;
 import net.jcm.vsch.ship.ShipLandingAttachment;
 import net.jcm.vsch.ship.VSCHForceInducedShips;
 
-import net.lointain.cosmos.init.CosmosModParticleTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -95,7 +95,7 @@ public class VSCHMod {
 		}
 
 		if (CompatMods.COSMIC.isLoaded()) {
-			MinecraftForge.EVENT_BUS.register(EventsWithCH.class);
+			MinecraftForge.EVENT_BUS.register(EventsWithNewCH.class);
 		}
 
 		if (CompatMods.AD_ASTRA.isLoaded()) {

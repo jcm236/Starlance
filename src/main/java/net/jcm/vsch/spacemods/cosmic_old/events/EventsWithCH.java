@@ -33,9 +33,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 public class EventsWithCH {
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public static void onLevelTick(final TickEvent.LevelTickEvent event) {
-		if (VSCHServerConfig.DISABLE_TELEPORT.get()) {
-			return;
-		}
 		if (!(event.level instanceof ServerLevel serverLevel)) {
 			return;
 		}

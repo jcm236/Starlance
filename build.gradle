@@ -80,6 +80,10 @@ repositories {
 	mavenCentral()
 	mavenLocal()
 
+    flatDir {
+        dirs("libs")
+    }
+
 	maven {
 		url = "https://modmaven.dev/"
 	}
@@ -244,6 +248,9 @@ dependencies {
     spaceMod("maven.modrinth:ad-astra:${ad_astra_version}")
     spaceMod("maven.modrinth:cosmic-horizons-cosmos:${cosmos_version}")
 
+    spaceMod("net.distant.cosmos:CosmicHorizons:0.1.0.4")
+    spaceModDep("net.soul.shade:SoulShade:Forge:1.0.0", "CosmicHorizons")
+
     spaceModDep("earth.terrarium.botarium:botarium-forge-${minecraft_version}:2.3.3", "ad-astra")
     spaceModDep("com.teamresourceful.resourcefullib:resourcefullib-forge-${minecraft_version}:2.1.23", "ad-astra")
     spaceModDep("com.teamresourceful.resourcefulconfig:resourcefulconfig-forge-${minecraft_version}:2.1.2", "ad-astra")
@@ -319,7 +326,7 @@ jar {
 			"Implementation-Version": mod_version,
 			"Implementation-Vendor": mod_authors,
 			"Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-			"MixinConfigs": "vsch.mixins.json", // TODO: figure out why the MixinConfigs field did not add automatically
+			"MixinConfigs": ["vsch.mixins.json"], // TODO: figure out why the MixinConfigs field did not add automatically
 		])
 	}
 }
